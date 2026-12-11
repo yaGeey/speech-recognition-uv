@@ -1,0 +1,54 @@
+[project]
+name = "speech-recognition-uv"
+version = "0.1.0"
+description = "Захоплення системного аудіо (loopback) по хоткею та розпізнавання мови в текст"
+readme = "README.md"
+authors = [
+    { name = "yaGeey", email = "krabadaj@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "keyboard>=0.13.5",
+    "numpy>=1.26",
+    "nvidia-cublas-cu12>=12.9.2.10",
+    "nvidia-cuda-nvrtc-cu12>=12.9.86",
+    "nvidia-cuda-runtime-cu12>=12.9.79",
+    "nvidia-cudnn-cu12>=9.29.0.40",
+    "nvidia-cufft-cu12>=11.4.1.4",
+    "nvidia-curand-cu12>=10.3.10.19",
+    "pyperclip>=1.8",
+    "sherpa-onnx>=2.0.4",
+    "soundcard>=0.4.2",
+    "SpeechRecognition>=3.10",
+]
+
+[project.scripts]
+speech-recognition-uv = "speech_recognition_uv.cli:main"
+# Короткий аліас: `uv run start`
+start = "speech_recognition_uv.cli:main"
+
+[tool.uv]
+# Проєкт Windows-only (WASAPI loopback); обмежуємо резолвер платформою,
+# щоб бралися Windows-колеса nvidia-*/sherpa-onnx.
+required-environments = [
+    "sys_platform == 'win32' and platform_machine == 'AMD64'",
+]
+
+[tool.uv.sources]
+sherpa-onnx = { url = "https://huggingface.co/csukuangfj2/sherpa-onnx-wheels/resolve/main/cuda/2.0.4/sherpa_onnx-2.0.4%2Bcuda12.cudnn9-cp313-cp313-win_amd64.whl" }
+
+[dependency-groups]
+dev = [
+    "ruff>=0.8",
+]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "BLE", "UP"]
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
